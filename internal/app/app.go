@@ -13,6 +13,7 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/q1mi/gin-advanced-layout/internal/biz/calc"
+	authHandler "github.com/q1mi/gin-advanced-layout/internal/handler/auth"
 	calcHandler "github.com/q1mi/gin-advanced-layout/internal/handler/calc"
 	"github.com/q1mi/gin-advanced-layout/internal/data"
 	calcRepo "github.com/q1mi/gin-advanced-layout/internal/data/calc"
@@ -93,6 +94,11 @@ func NewCalcHandler(calcService calc.Service, logger *zap.Logger) *calcHandler.H
 	return calcHandler.NewHandler(calcService, logger)
 }
 
+// NewAuthHandler 创建认证处理器
+func NewAuthHandler(jwtService *jwt.JWT, logger *zap.Logger) *authHandler.Handler {
+	return authHandler.NewHandler(jwtService, logger)
+}
+
 // NewJWT 创建JWT实例
 func NewJWT(cfg *viper.Viper) *jwt.JWT {
 	return jwt.NewJWT(cfg)
@@ -104,6 +110,6 @@ func NewSnowflake(cfg *viper.Viper) (*snowflake.Snowflake, error) {
 }
 
 // NewHTTPServer 创建HTTP服务器
-func NewHTTPServer(cfg *viper.Viper, calcHandler *calcHandler.Handler, logger *zap.Logger) *gin.Engine {
-	return server.NewServer(cfg, calcHandler, logger)
+func NewHTTPServer(cfg *viper.Viper, calcHandler *calcHandler.Handler, authHandler *authHandler.Handler, jwtService *jwt.JWT, logger *zap.Logger) *gin.Engine {
+	return server.NewServer(cfg, calcHandler, authHandler, jwtService, logger)
 }

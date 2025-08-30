@@ -26,6 +26,7 @@ var ProviderSet = wire.NewSet(
 	
 	// 处理器层
 	NewCalcHandler,
+	NewAuthHandler,
 	
 	// 服务器层
 	NewHTTPServer,

@@ -26,7 +26,9 @@ func NewApp(cfg *viper.Viper) (*gin.Engine, func(), error) {
 	repository := NewCalcRepository(data)
 	service := NewCalcService(repository, logger)
 	handler := NewCalcHandler(service, logger)
-	engine := NewHTTPServer(cfg, handler, logger)
+	jwt := NewJWT(cfg)
+	authHandler := NewAuthHandler(jwt, logger)
+	engine := NewHTTPServer(cfg, handler, authHandler, jwt, logger)
 	return engine, func() {
 	}, nil
 }
@@ -48,6 +50,7 @@ var ProviderSet = wire.NewSet(
 	NewCalcService,
 
 	NewCalcHandler,
+	NewAuthHandler,
 
 	NewHTTPServer,
 )
